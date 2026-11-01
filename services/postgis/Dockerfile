@@ -32,7 +32,9 @@ RUN set -eux; \
         > /usr/local/share/railway-postgis/postgis-version; \
     cat /usr/local/share/railway-postgis/postgis-version
 
-COPY --chmod=0644 railway-postgis/common.sh railway-postgis/postgis-update.sql /usr/local/lib/railway-postgis/
+# 0755, not 0644: BuildKit gives the directory it creates the same mode, and 0644 locks out the
+# postgres user (the initdb script sources common.sh, psql -f reads postgis-update.sql).
+COPY --chmod=0755 railway-postgis/common.sh railway-postgis/postgis-update.sql /usr/local/lib/railway-postgis/
 COPY --chmod=0755 railway-postgis/entrypoint.sh /usr/local/bin/railway-postgis-entrypoint.sh
 # Runs once, on the first boot of an empty volume, before the base image's
 # init-ssl.sh and pgBackRest init scripts.
