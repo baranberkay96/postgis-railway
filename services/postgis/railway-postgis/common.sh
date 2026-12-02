@@ -328,8 +328,8 @@ CREATE EXTENSION IF NOT EXISTS postgis_topology;
 CREATE EXTENSION IF NOT EXISTS fuzzystrmatch;
 SQL
     if rp_is_true "${POSTGIS_TIGER_GEOCODER:-false}"; then
-      # Legacy US Census geocoder. PostGIS 3.7 no longer ships it, so it is
-      # opt-in; drop it before moving to 3.7.
+      # Legacy US Census geocoder. PostGIS 3.7 moved it to a separate package (installed), so it is
+      # opt-in.
       "$_rp_run" "$_rp_db" -v ON_ERROR_STOP=1 -c 'CREATE EXTENSION IF NOT EXISTS postgis_tiger_geocoder;' || return 1
     fi
   done
@@ -348,7 +348,7 @@ SQL
 # Background job after the real server is up (it listens on TCP; the
 # socket-only init server does not, so first-boot init is never disturbed):
 #   1. finish the database setup if this volume has no marker yet,
-#   2. PostGIS patch update (3.6.x -> 3.6.y) when the image was rebuilt with
+#   2. PostGIS patch update (3.7.x -> 3.7.y) when the image was rebuilt with
 #      a newer package (POSTGIS_AUTO_UPDATE). Different minors are only
 #      reported, never updated automatically.
 # ---------------------------------------------------------------------------

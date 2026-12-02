@@ -12,6 +12,8 @@
 
 **Version check (2026-10-20).** Current PostGIS release is **3.6.4** (git tag 3.6.4; pgdg package `3.6.4+dfsg-2.pgdg13+1`; Docker Hub `postgis/postgis:18-3.6` pushed 2026-10-19). 3.7.0 is at rc2, not released. PostgreSQL 18 is at 18.6. The name is correct as given. Note on the naming rule: it asks for the major version for releases ≥ 1.0, which would be "PostGIS 3". The name keeps "3.6" because PostGIS feature releases are minor numbers (3.5, 3.6, 3.7 each change functions and drop features, e.g. 3.7 removes the TIGER geocoder), upstream tags its images by minor (`18-3.6`), and this template pins the minor. Rename to "3.7" when the pin moves.
 
+**Pin moved to 3.7 (2026-12-02).** PGDG no longer publishes any 3.6.x build of `postgresql-18-postgis-3` for trixie (only 3.7.0+dfsg), so the `3.6.*` pin broke the build. The Dockerfile now pins `3.7.*` and also installs `postgresql-18-postgis-tiger-geocoder` (split into its own package in 3.7) so the opt-in `POSTGIS_TIGER_GEOCODER` keeps working. The published listing name still says 3.6 and must be renamed to 3.7.
+
 The description is deliverable: the service exposes the same variables as Railway Postgres (`DATABASE_URL`, `DATABASE_PUBLIC_URL`, `PG*`), PostGIS is enabled in the default database, and spatial indexes and functions (ST_DWithin, ST_Contains, geography distance) cover geofencing and spatial queries.
 
 ## Base market template

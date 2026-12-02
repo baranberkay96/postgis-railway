@@ -1,18 +1,18 @@
-# PostGIS 3.6 on Railway's SSL-enabled PostgreSQL 18 image.
+# PostGIS 3.7 on Railway's SSL-enabled PostgreSQL 18 image.
 #
 # Base: ghcr.io/railwayapp-templates/postgres-ssl:18, the image behind Railway's
 # own Postgres template (self-signed TLS certificates with renewal, tini as
 # PID 1, volume locks against overlapping deploys, pg_stat_statements,
 # opt-in pgBackRest). It is Debian trixie with PGDG's PostgreSQL 18 packages,
-# the same base and apt repository the official postgis/postgis:18-3.6 image
+# the same base and apt repository the official postgis/postgis:18-3.7 image
 # installs PostGIS from.
 FROM ghcr.io/railwayapp-templates/postgres-ssl:18
 
-# PostGIS is pinned at the minor release (3.6.x); patch releases arrive when
-# the image is rebuilt. Moving to 3.7 is a deliberate edit of this line, see
+# PostGIS is pinned at the minor release (3.7.x); patch releases arrive when
+# the image is rebuilt. Moving to 3.8 is a deliberate edit of this line, see
 # "Upgrades" in TEMPLATE.md.
 ARG POSTGIS_MAJOR=3
-ARG POSTGIS_PKG_VERSION=3.6.*
+ARG POSTGIS_PKG_VERSION=3.7.*
 
 # The server packages are held so installing PostGIS can never move the
 # bundled PostgreSQL minor (same approach as the base image's pgvector step).
@@ -21,7 +21,8 @@ RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends \
         "postgresql-${PG_MAJOR}-postgis-${POSTGIS_MAJOR}=${POSTGIS_PKG_VERSION}" \
-        "postgresql-${PG_MAJOR}-postgis-${POSTGIS_MAJOR}-scripts=${POSTGIS_PKG_VERSION}"; \
+        "postgresql-${PG_MAJOR}-postgis-${POSTGIS_MAJOR}-scripts=${POSTGIS_PKG_VERSION}" \
+        "postgresql-${PG_MAJOR}-postgis-tiger-geocoder"; \
     apt-mark unhold "postgresql-${PG_MAJOR}" "postgresql-client-${PG_MAJOR}"; \
     rm -rf /var/lib/apt/lists/*; \
     for ext in postgis postgis_topology postgis_tiger_geocoder fuzzystrmatch pg_stat_statements; do \
@@ -40,8 +41,8 @@ COPY --chmod=0755 railway-postgis/entrypoint.sh /usr/local/bin/railway-postgis-e
 # init-ssl.sh and pgBackRest init scripts.
 COPY --chmod=0755 railway-postgis/initdb-postgis.sh /docker-entrypoint-initdb.d/20-postgis.sh
 
-LABEL org.opencontainers.image.title="PostGIS 3.6 on Railway postgres-ssl 18" \
-      org.opencontainers.image.description="PostgreSQL 18 with PostGIS 3.6 (PGDG packages), TLS, boot-time tuning from container limits"
+LABEL org.opencontainers.image.title="PostGIS 3.7 on Railway postgres-ssl 18" \
+      org.opencontainers.image.description="PostgreSQL 18 with PostGIS 3.7 (PGDG packages), TLS, boot-time tuning from container limits"
 
 # Same process model as the base image: tini delivers the stop signal to the
 # wrapper's process group; the entrypoint execs Railway's wrapper.sh.

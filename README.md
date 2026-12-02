@@ -2,11 +2,11 @@
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/postgis-36-spatial-database-on-postgres-?referralCode=20H68q)
 
-PostGIS adds geometry and geography types, spatial indexes and hundreds of spatial functions to PostgreSQL. This template deploys PostgreSQL 18 with PostGIS 3.6 on Railway's own SSL-enabled Postgres image, with the same connection variables as Railway Postgres, automatic tuning, daily backups to a Railway Bucket and an optional public TCP proxy.
+PostGIS adds geometry and geography types, spatial indexes and hundreds of spatial functions to PostgreSQL. This template deploys PostgreSQL 18 with PostGIS 3.7 on Railway's own SSL-enabled Postgres image, with the same connection variables as Railway Postgres, automatic tuning, daily backups to a Railway Bucket and an optional public TCP proxy.
 
 ## About Hosting PostGIS
 
-PostGIS runs inside Postgres, so hosting it means a well-run Postgres server with the PostGIS packages installed and the extensions enabled. This community template builds on `ghcr.io/railwayapp-templates/postgres-ssl:18`, the image behind Railway's Postgres template, and adds PostGIS 3.6 from the PostgreSQL apt repository, the same packages the official `postgis/postgis` image uses. First boot enables PostGIS, topology, fuzzy string matching and query statistics and creates `template_postgis`. Every boot sizes memory and parallel-query settings from the service's limits. A nightly cron job writes compressed `pg_dump` backups of every database to a Railway Bucket and prunes old ones only after a successful run.
+PostGIS runs inside Postgres, so hosting it means a well-run Postgres server with the PostGIS packages installed and the extensions enabled. This community template builds on `ghcr.io/railwayapp-templates/postgres-ssl:18`, the image behind Railway's Postgres template, and adds PostGIS 3.7 from the PostgreSQL apt repository, the same packages the official `postgis/postgis` image uses. First boot enables PostGIS, topology, fuzzy string matching and query statistics and creates `template_postgis`. Every boot sizes memory and parallel-query settings from the service's limits. A nightly cron job writes compressed `pg_dump` backups of every database to a Railway Bucket and prunes old ones only after a successful run.
 
 ## Common Use Cases
 
@@ -18,14 +18,14 @@ PostGIS runs inside Postgres, so hosting it means a well-run Postgres server wit
 
 ## Dependencies for PostGIS Hosting
 
-- PostgreSQL 18 with PostGIS 3.6 (included, one service with a volume)
+- PostgreSQL 18 with PostGIS 3.7 (included, one service with a volume)
 - A Railway Bucket for backups (included)
 - No API keys or other inputs are required
 
 ### Deployment Dependencies
 
 - PostGIS documentation: https://postgis.net/documentation/
-- PostGIS 3.6 manual: https://postgis.net/docs/manual-3.6/
+- PostGIS 3.7 manual: https://postgis.net/docs/manual-3.7/
 - Official PostGIS Docker images (reference for packages and init steps): https://github.com/postgis/docker-postgis
 - Railway SSL Postgres image: https://github.com/railwayapp-templates/postgres-ssl
 - PostgreSQL 18 documentation: https://www.postgresql.org/docs/18/
@@ -35,7 +35,7 @@ PostGIS runs inside Postgres, so hosting it means a well-run Postgres server wit
 
 | Service | Source | Purpose |
 |---|---|---|
-| PostGIS | Dockerfile: Railway `postgres-ssl:18` + `postgresql-18-postgis-3` 3.6.x | PostgreSQL 18.6 with PostGIS 3.6.4, volume `/var/lib/postgresql/data`, port 5432 on the private network and through a TCP proxy |
+| PostGIS | Dockerfile: Railway `postgres-ssl:18` + `postgresql-18-postgis-3` 3.7.x | PostgreSQL 18.6 with PostGIS 3.7.4, volume `/var/lib/postgresql/data`, port 5432 on the private network and through a TCP proxy |
 | PostGIS Backup | Dockerfile: Alpine 3.24 with `pg_dump` 18 and rclone | Cron `15 3 * * *` (UTC): dumps every database to the Bucket, keeps 14 days |
 | Bucket | Railway Bucket | Backup storage (`postgis/{timestamp}/{database}.dump`) |
 
@@ -51,7 +51,7 @@ PostGIS runs inside Postgres, so hosting it means a well-run Postgres server wit
 
 **Scaling**: Postgres scales vertically; raise the service's resource limits and redeploy so the tuning follows. Read replicas are not part of this template.
 
-**Pinning and upgrades**: the PostGIS packages are pinned to 3.6.x in `services/postgis/Dockerfile`. Patch releases (3.6.x) arrive when the image is rebuilt and are applied to existing databases automatically after boot (`POSTGIS_AUTO_UPDATE`). For PostGIS 3.7, change `POSTGIS_PKG_VERSION` to `3.7.*`, redeploy and run `SELECT postgis_extensions_upgrade();` in each database. A PostgreSQL major upgrade (18 to 19) needs a dump and restore into a new service.
+**Pinning and upgrades**: the PostGIS packages are pinned to 3.7.x in `services/postgis/Dockerfile`. Patch releases (3.7.x) arrive when the image is rebuilt and are applied to existing databases automatically after boot (`POSTGIS_AUTO_UPDATE`). For PostGIS 3.8, change `POSTGIS_PKG_VERSION` to `3.8.*`, redeploy and run `SELECT postgis_extensions_upgrade();` in each database. A PostgreSQL major upgrade (18 to 19) needs a dump and restore into a new service.
 
 ### Why Deploy PostGIS on Railway?
 

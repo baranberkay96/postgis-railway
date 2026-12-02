@@ -1,7 +1,7 @@
 -- Run by railway-postgis after boot in every database that accepts
 -- connections. If PostGIS is installed and the image now ships a newer patch
--- release of the same minor (for example 3.6.4 -> 3.6.5), apply it with
--- PostGIS's own upgrade function. A different minor (3.6 -> 3.7) is only
+-- release of the same minor (for example 3.7.0 -> 3.7.1), apply it with
+-- PostGIS's own upgrade function. A different minor (3.7 -> 3.8) is only
 -- reported: that upgrade is a deliberate step (see TEMPLATE.md, Upgrades).
 DO $railway_postgis$
 DECLARE
