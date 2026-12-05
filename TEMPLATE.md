@@ -1,10 +1,10 @@
-# PostGIS 3.6 Spatial Database on Postgres 18: Railway template spec
+# PostGIS Spatial Database on Postgres 18: Railway template spec
 
 ## Listing
 
 | Field | Value |
 |---|---|
-| Name | **PostGIS 3.6 Spatial Database on Postgres 18** (as given in round4_listings) |
+| Name | **PostGIS Spatial Database on Postgres 18** (as given in round4_listings) |
 | Description | Drop-in Postgres with PostGIS for maps, geofencing and spatial queries. (71 chars) |
 | Category | Storage |
 | Tags | postgis, postgres, postgresql, gis, geospatial, spatial, database, maps |

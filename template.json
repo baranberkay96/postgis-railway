@@ -1,5 +1,5 @@
 {
-  "name": "PostGIS 3.7 Spatial Database on Postgres 18",
+  "name": "PostGIS Spatial Database on Postgres 18",
   "description": "Drop-in Postgres with PostGIS for maps, geofencing and spatial queries.",
   "category": "Storage",
   "tags": [
@@ -243,5 +243,6 @@
   },
   "buckets": [
     "Bucket"
-  ]
+  ],
+  "idSeed": "PostGIS 3.6 Spatial Database on Postgres 18"
 }
